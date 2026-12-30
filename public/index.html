@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mundo Infinito</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14324a">
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none}
+body{margin:0;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;background:#14324a}
+canvas{display:block}
+button,input,select{font:700 15px system-ui;border:0;border-radius:10px;padding:10px}
+button{background:#ffc94d;color:#14324a}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:16px}
+#menu h1{position:absolute;top:12px;margin:0;text-shadow:0 3px 0 #14324a}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#hud{display:none}.a{position:fixed}
+#info{left:10px;top:10px;font-size:13px;text-shadow:0 1px 3px #000;max-width:55vw}
+.bar{width:150px;height:10px;background:#0006;margin:3px 0}.bar i{display:block;height:100%}
+#joy{left:24px;bottom:30px;width:120px;height:120px;border-radius:50%;background:#fff3}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fffc}
+#acts{right:12px;bottom:24px;display:grid;grid-template-columns:repeat(3,70px);gap:8px}
+#acts button{height:60px;font-size:13px}
+#top{right:8px;top:8px;display:flex;gap:6px}
+#log{left:10px;top:130px;font-size:13px;text-shadow:0 1px 3px #000;pointer-events:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#14324a}
+</style></head><body>
+<div id="load">Carregando o mundo…</div>
+<div id="menu"><h1>Mundo Infinito</h1>
+<div class="row"><input id="name" maxlength="14" placeholder="Seu nome" style="touch-action:auto">
+<select id="color" style="touch-action:auto"><option value="15158332">Túnica vermelha</option><option value="3447003">Túnica azul</option><option value="3066993">Túnica verde</option><option value="10181046">Túnica roxa</option></select>
+<select id="hat" style="touch-action:auto"><option value="0">Cabelo</option><option value="1">Chapéu de mago</option><option value="2">Coroa</option></select></div>
+<button id="create">Criar sala</button>
+<div class="row"><input id="code" maxlength="5" placeholder="Código" size="7" style="touch-action:auto"><button id="enter">Entrar na sala</button></div>
+<div id="msg"></div></div>
+<div id="hud">
+<div id="info" class="a"></div><div id="log" class="a"></div>
+<div id="top" class="a"><button id="bchat">Chat</button><button id="bshop">Melhorar espada</button><button id="bsom">Som</button></div>
+<div id="joy" class="a"><div id="knob"></div></div>
+<div id="acts" class="a"><button data-a="magia">Magia</button><button data-a="arco">Arco</button><button data-a="dance">Dançar</button>
+<button data-a="dodge">Esquivar</button><button data-a="jump">Pular</button><button data-a="espada">Espada</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script></body></html>
